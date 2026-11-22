@@ -1312,56 +1312,77 @@
       box-shadow: 0 5px 15px rgba(var(--accent-rgb), 0.3);
     }
 
-    /* Quiet gallery cues, visible on touch screens as well as desktop. */
-    .portrait .project-gallery-count {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 4;
-      display: inline-flex;
+    /* Keep project information below the artwork, clear of the image. */
+    .portrait:has(.project-card-footer) {
+      aspect-ratio: auto;
+      min-width: 0;
+      overflow: visible;
+      border: 0;
+      background: transparent;
+    }
+
+    .portrait:has(.project-card-footer)::before {
+      content: none;
+    }
+
+    .project-card-media {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      background: var(--bg-soft);
+    }
+
+    .project-card-footer {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 9px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 100px;
-      background: rgba(18, 18, 20, 0.82);
-      backdrop-filter: blur(8px);
-      color: #F5F4F0;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      pointer-events: none;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+      padding: 12px 2px 6px;
     }
 
-    .portrait .project-open-cue {
-      position: absolute;
-      bottom: 16px;
-      right: 16px;
-      z-index: 4;
-      display: grid;
-      place-items: center;
-      width: 32px;
-      height: 32px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 50%;
-      background: rgba(18, 18, 20, 0.82);
-      backdrop-filter: blur(8px);
-      color: #F5F4F0;
-      pointer-events: none;
-      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-    }
-
-    .portrait:has(.project-open-cue) .label {
-      max-width: calc(100% - 76px);
+    .portrait .project-card-footer .label {
+      position: static;
+      flex: 1;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      backdrop-filter: none;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.5;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .portrait:hover .project-open-cue,
-    .portrait:focus-visible .project-open-cue {
-      background: var(--accent);
-      border-color: var(--accent);
-      transform: translate(2px, -2px);
+    .portrait:hover .project-card-footer .label,
+    .portrait:focus-visible .project-card-footer .label {
+      color: var(--accent);
+      transform: none;
+      box-shadow: none;
+    }
+
+    .portrait .project-gallery-count {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .project-gallery-count svg {
+      flex-shrink: 0;
+      opacity: 0.7;
     }
 
     .portrait:focus-visible {
@@ -3350,25 +3371,14 @@
       display: block;
     }
 
-    /* Video Player in Modal */
-    .video-badge-icon {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      background: rgba(7, 7, 8, 0.75);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 100px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      z-index: 2;
+    /* Video type sits beside the title beneath the preview. */
+    .project-card-footer .video-badge-icon {
+      flex-shrink: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: nowrap;
       pointer-events: none;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
 
     /* Multi-Screen Video Showcase List */
@@ -3816,6 +3826,18 @@
               <img src="assets/graphic designer/Cambro 50/1.webp" alt="Cambro 50%" loading="lazy" decoding="async">
               <span class="label">Cambro 50%</span>
             </div>
+            <div class="portrait reveal reveal-scale" data-index="6" role="button" tabindex="0">
+              <img src="assets/graphic designer/FAST FOOD TRAY/FAST FOOD TRAY  (1).jpg" alt="Fast Food Tray" loading="lazy" decoding="async">
+              <span class="label">Fast Food Tray</span>
+            </div>
+            <div class="portrait reveal reveal-scale" data-index="61" role="button" tabindex="0">
+              <img src="assets/graphic designer/Double wall/1.jpg" alt="TableCraft Double Wall" loading="lazy" decoding="async">
+              <span class="label">Double Wall</span>
+            </div>
+            <div class="portrait reveal reveal-scale" data-index="3" role="button" tabindex="0">
+              <img src="assets/graphic designer/Winsor/Windsor series (1).webp" alt="ช้อนส้อม Windsor Series" loading="eager" fetchpriority="high" decoding="async">
+              <span class="label">ช้อนส้อม Windsor Series</span>
+            </div>
             <div class="portrait reveal reveal-scale" data-index="55" role="button" tabindex="0">
               <img src="assets/graphic designer/FHT/FHT.png" alt="FHT — Food & Hospitality Thailand 2026" loading="lazy" decoding="async">
               <span class="label">FHT — Food & Hospitality Thailand 2026</span>
@@ -3824,13 +3846,34 @@
               <img src="assets/graphic designer/high season/high season.webp" alt="High Season Checklist — Sevenfive" loading="lazy" decoding="async">
               <span class="label">High Season Checklist</span>
             </div>
-            <div class="portrait reveal reveal-scale" data-index="6" role="button" tabindex="0">
-              <img src="assets/graphic designer/FAST FOOD TRAY/FAST FOOD TRAY  (1).jpg" alt="Fast Food Tray" loading="lazy" decoding="async">
-              <span class="label">Fast Food Tray</span>
+            <div class="portrait reveal reveal-scale" data-index="60" role="button" tabindex="0">
+              <img src="assets/graphic designer/Chocolate warming/1.jpg" alt="Primo Chocolate Warming Equipment" loading="lazy" decoding="async">
+              <span class="label">Chocolate Warming</span>
+            </div>
+            <div class="portrait reveal reveal-scale" data-index="62" role="button" tabindex="0">
+              <img src="assets/graphic designer/coffee machine/1.jpg" alt="La Cimbali Coffee Machine" loading="lazy" decoding="async">
+              <span class="label">Coffee Machine</span>
+            </div>
+            <div class="portrait reveal reveal-scale" data-index="64" role="button" tabindex="0">
+              <img src="assets/graphic designer/Electric Fryer/1.jpg" alt="Electric Fryer — Lincat &amp; FriFri" loading="lazy" decoding="async">
+              <span class="label">Electric Fryer</span>
+            </div>
+            <div class="portrait reveal reveal-scale" data-index="63" role="button" tabindex="0">
+              <img src="assets/graphic designer/Placemats/1.jpg" alt="NTS Mart Placemats" loading="lazy" decoding="async">
+              <span class="label">Placemats</span>
             </div>
             <div class="portrait reveal reveal-scale" data-index="5" role="button" tabindex="0">
               <img src="assets/graphic designer/EPP BOX/EPP-BOX-1.webp" alt="EPP BOX 50%" loading="lazy" decoding="async">
               <span class="label">EPP BOX 50%</span>
+            </div>
+            <div class="portrait reveal reveal-scale" data-index="10" role="button" tabindex="0">
+              <img src="assets/graphic designer/Ad single post/OBLONG DBL WALL BOWL tablebraft.webp"
+                alt="Oblong Double Wall Bowl" loading="lazy" decoding="async">
+              <span class="label">Oblong Double Wall Bowl</span>
+            </div>
+            <div class="portrait reveal reveal-scale" data-index="7" role="button" tabindex="0">
+              <img src="assets/graphic designer/chef guarantee.webp" alt="Chef Guarantee" loading="lazy" decoding="async">
+              <span class="label">Chef Guarantee</span>
             </div>
             <div class="portrait reveal reveal-scale" data-index="13" role="button" tabindex="0">
               <img src="assets/graphic designer/HounoInvitationCard.webp" alt="Houno Combi Day 2026 Invitation Card" loading="lazy" decoding="async">
@@ -3840,30 +3883,17 @@
               <img src="assets/graphic designer/Monin.webp" alt="Monin Syrup" loading="lazy" decoding="async">
               <span class="label">Monin Syrup</span>
             </div>
-            <div class="portrait reveal reveal-scale" data-index="3" role="button" tabindex="0">
-              <img src="assets/graphic designer/Winsor/Windsor series (1).webp" alt="ช้อนส้อม Windsor Series" loading="eager" fetchpriority="high" decoding="async">
-              <span class="label">ช้อนส้อม Windsor Series</span>
-            </div>
-            <div class="portrait reveal reveal-scale" data-index="7" role="button" tabindex="0">
-              <img src="assets/graphic designer/chef guarantee.webp" alt="Chef Guarantee" loading="lazy" decoding="async">
-              <span class="label">Chef Guarantee</span>
-            </div>
-            <div class="portrait reveal reveal-scale" data-index="8" role="button" tabindex="0">
-              <img src="assets/graphic designer/Meat Cutting/1.webp" alt="Meat Cutting" loading="lazy" decoding="async">
-              <span class="label">Meat Cutting</span>
+            <div class="portrait reveal reveal-scale" data-index="56" role="button" tabindex="0">
+              <img src="assets/graphic designer/Vanta/A1.png" alt="Vanta Blood Pressure Monitor" loading="lazy" decoding="async">
+              <span class="label">Vanta &mdash; Blood Pressure Monitor</span>
             </div>
             <div class="portrait reveal reveal-scale" data-index="9" role="button" tabindex="0">
               <img src="assets/graphic designer/Ad single post/Cambro.webp" alt="Ad Single Post" loading="lazy" decoding="async">
               <span class="label">Ad Single Post</span>
             </div>
-            <div class="portrait reveal reveal-scale" data-index="10" role="button" tabindex="0">
-              <img src="assets/graphic designer/Ad single post/OBLONG DBL WALL BOWL tablebraft.webp"
-                alt="Oblong Double Wall Bowl" loading="lazy" decoding="async">
-              <span class="label">Oblong Double Wall Bowl</span>
-            </div>
-            <div class="portrait reveal reveal-scale" data-index="56" role="button" tabindex="0">
-              <img src="assets/graphic designer/Vanta/A1.png" alt="Vanta Blood Pressure Monitor" loading="lazy" decoding="async">
-              <span class="label">Vanta &mdash; Blood Pressure Monitor</span>
+            <div class="portrait reveal reveal-scale" data-index="8" role="button" tabindex="0">
+              <img src="assets/graphic designer/Meat Cutting/1.webp" alt="Meat Cutting" loading="lazy" decoding="async">
+              <span class="label">Meat Cutting</span>
             </div>
           </div>
 
@@ -5782,6 +5812,73 @@
         title: 'High Season Checklist — Sevenfive',
         desc: 'ชุดกราฟิก High Season Checklist สำหรับเตรียมความพร้อมครัวโรงแรมก่อนฤดูกาลท่องเที่ยว พร้อมภาพปกและภาพประกอบในชุดรวม 8 ภาพ',
         client: 'Sevenfive'
+      },
+      {
+        image: 'assets/graphic designer/Chocolate warming/1.jpg',
+        images: [
+          'assets/graphic designer/Chocolate warming/1.jpg',
+          'assets/graphic designer/Chocolate warming/2.jpg',
+          'assets/graphic designer/Chocolate warming/3.jpg',
+          'assets/graphic designer/Chocolate warming/4.jpg',
+          'assets/graphic designer/Chocolate warming/5.jpg',
+          'assets/graphic designer/Chocolate warming/6.jpg',
+          'assets/graphic designer/Chocolate warming/7.jpg',
+          'assets/graphic designer/Chocolate warming/8.jpg'
+        ],
+        tag: 'GRAPHIC DESIGN',
+        title: 'Chocolate Warming — Primo',
+        client: 'Sevenfive'
+      },
+      {
+        image: 'assets/graphic designer/Double wall/1.jpg',
+        images: [
+          'assets/graphic designer/Double wall/1.jpg',
+          'assets/graphic designer/Double wall/2.jpg',
+          'assets/graphic designer/Double wall/3.jpg',
+          'assets/graphic designer/Double wall/4.jpg'
+        ],
+        tag: 'GRAPHIC DESIGN',
+        title: 'Double Wall — TableCraft',
+        client: 'Sevenfive'
+      },
+      {
+        image: 'assets/graphic designer/coffee machine/1.jpg',
+        images: [
+          'assets/graphic designer/coffee machine/1.jpg',
+          'assets/graphic designer/coffee machine/2.jpg',
+          'assets/graphic designer/coffee machine/3.jpg',
+          'assets/graphic designer/coffee machine/4.jpg'
+        ],
+        tag: 'GRAPHIC DESIGN',
+        title: 'Coffee Machine — La Cimbali',
+        client: 'Sevenfive'
+      },
+      {
+        image: 'assets/graphic designer/Placemats/1.jpg',
+        images: [
+          'assets/graphic designer/Placemats/1.jpg',
+          'assets/graphic designer/Placemats/2.jpg',
+          'assets/graphic designer/Placemats/3.jpg',
+          'assets/graphic designer/Placemats/4.jpg',
+          'assets/graphic designer/Placemats/5.jpg',
+          'assets/graphic designer/Placemats/6.jpg',
+          'assets/graphic designer/Placemats/7.jpg'
+        ],
+        tag: 'GRAPHIC DESIGN',
+        title: 'Placemats — NTS Mart',
+        client: 'Sevenfive'
+      },
+      {
+        image: 'assets/graphic designer/Electric Fryer/1.jpg',
+        images: [
+          'assets/graphic designer/Electric Fryer/1.jpg',
+          'assets/graphic designer/Electric Fryer/2.jpg',
+          'assets/graphic designer/Electric Fryer/3.jpg',
+          'assets/graphic designer/Electric Fryer/4.jpg'
+        ],
+        tag: 'GRAPHIC DESIGN',
+        title: 'Electric Fryer',
+        client: 'Sevenfive'
       }
     ];
 
@@ -6307,25 +6404,42 @@
         if (countText) countText.textContent = isThai ? `${count} ภาพ` : `${count} images`;
         card.setAttribute('aria-label', `${data.title}: ${isThai ? `เปิดดูผลงาน ${count} ภาพ` : `Open project, ${count} ${count === 1 ? 'image' : 'images'}`}`);
       });
+      document.querySelectorAll('.portrait[data-project-video]').forEach(card => {
+        const label = card.querySelector('.label');
+        const title = label ? label.textContent : projectData[Number(card.getAttribute('data-index'))].title;
+        card.setAttribute('aria-label', `${title}: ${isThai ? 'เปิดดูวิดีโอ' : 'Play video'}`);
+      });
     }
 
     document.querySelectorAll('.portrait[data-index]').forEach(card => {
       const data = projectData[Number(card.getAttribute('data-index'))];
-      if (!data || data.videoSrc || (data.videos && data.videos.length)) return;
+      if (!data) return;
+      const isVideo = Boolean(data.videoSrc || data.videos?.length);
       const count = data.singleImagePreview ? 1 : (data.images && data.images.length ? data.images.length : 1);
-      card.setAttribute('data-project-image-count', count);
-      const cue = document.createElement('span');
-      cue.className = 'project-open-cue';
-      cue.setAttribute('aria-hidden', 'true');
-      cue.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>';
-      card.appendChild(cue);
-      if (count > 1) {
+      if (isVideo) card.setAttribute('data-project-video', '');
+      else card.setAttribute('data-project-image-count', count);
+      const media = document.createElement('div');
+      media.className = 'project-card-media';
+      card.querySelectorAll(':scope > img, :scope > video').forEach(item => media.appendChild(item));
+      card.prepend(media);
+
+      const footer = document.createElement('div');
+      footer.className = 'project-card-footer';
+      const label = card.querySelector('.label');
+      if (label) footer.appendChild(label);
+      const videoBadge = card.querySelector('.video-badge-icon');
+      if (videoBadge) {
+        videoBadge.setAttribute('aria-hidden', 'true');
+        footer.appendChild(videoBadge);
+      }
+      if (!isVideo && count > 1) {
         const badge = document.createElement('span');
         badge.className = 'project-gallery-count';
         badge.setAttribute('aria-hidden', 'true');
         badge.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="13" height="13" rx="3"/><path d="M16 20H6a3 3 0 0 1-3-3V8"/></svg><span class="project-gallery-count-text"></span>';
-        card.appendChild(badge);
+        footer.appendChild(badge);
       }
+      card.appendChild(footer);
     });
     window._projectHintsReady = true;
     updateProjectHintLabels();
