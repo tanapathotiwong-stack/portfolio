@@ -2162,20 +2162,16 @@
     }
 
     .catalog-sheet-tab {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(0, 0, 0, 0.75);
-      color: #ffffff;
+      align-self: flex-start;
+      margin: 10px 14px;
+      color: var(--muted);
       padding: 3px 8px;
       border-radius: 6px;
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.06em;
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      z-index: 3;
+      border: 1px solid var(--panel-border);
     }
 
     .catalog-sheet-footer {
@@ -4172,8 +4168,8 @@
             <div class="catalog-pages-grid">
               <!-- Page 1: Front Cover -->
               <div class="catalog-page-card reveal reveal-scale vm-clickable-item" data-index="43" data-img-idx="1" role="button" tabindex="0" title="Click to view Page 1">
+                <div class="catalog-sheet-tab">PAGE 01</div>
                 <div class="catalog-sheet-frame">
-                  <div class="catalog-sheet-tab">PAGE 01</div>
                   <img src="assets/Catalog/page1.webp" alt="Page 01 - Front Cover & Brand Vision" loading="lazy" decoding="async">
                 </div>
                 <div class="catalog-sheet-footer">
@@ -4184,8 +4180,8 @@
 
               <!-- Page 2: Product Lineup -->
               <div class="catalog-page-card reveal reveal-scale vm-clickable-item" data-index="43" data-img-idx="2" role="button" tabindex="0" title="Click to view Page 2">
+                <div class="catalog-sheet-tab">PAGE 02</div>
                 <div class="catalog-sheet-frame">
-                  <div class="catalog-sheet-tab">PAGE 02</div>
                   <img src="assets/Catalog/page2.webp" alt="Page 02 - Product Lineup & Oven Models" loading="lazy" decoding="async">
                 </div>
                 <div class="catalog-sheet-footer">
@@ -4196,8 +4192,8 @@
 
               <!-- Page 3: Smart Cooking & Specs -->
               <div class="catalog-page-card reveal reveal-scale vm-clickable-item" data-index="43" data-img-idx="3" role="button" tabindex="0" title="Click to view Page 3">
+                <div class="catalog-sheet-tab">PAGE 03</div>
                 <div class="catalog-sheet-frame">
-                  <div class="catalog-sheet-tab">PAGE 03</div>
                   <img src="assets/Catalog/page3.webp" alt="Page 03 - SmartTouch Tech & Specifications" loading="lazy" decoding="async">
                 </div>
                 <div class="catalog-sheet-footer">
@@ -4208,8 +4204,8 @@
 
               <!-- Page 4: miniCombi & Accessories -->
               <div class="catalog-page-card reveal reveal-scale vm-clickable-item" data-index="43" data-img-idx="4" role="button" tabindex="0" title="Click to view Page 4">
+                <div class="catalog-sheet-tab">PAGE 04</div>
                 <div class="catalog-sheet-frame">
-                  <div class="catalog-sheet-tab">PAGE 04</div>
                   <img src="assets/Catalog/page4.webp" alt="Page 04 - miniCombi & Oven Accessories" loading="lazy" decoding="async">
                 </div>
                 <div class="catalog-sheet-footer">
@@ -4237,45 +4233,58 @@
           </div>
 
           <div class="catalog-showcase-container">
+            <div class="catalog-hero-card reveal reveal-scale vm-clickable-item" data-index="65" data-img-idx="0" role="button" tabindex="0" title="Click to view Camwear brochure mockup">
+              <div class="catalog-hero-media">
+                <img src="assets/graphic designer/Camwear Catalog/Camwear FN-no-numbers.webp" alt="Camwear Food Pans — 4-Page A4 Catalog 3D Mockup" loading="lazy" decoding="async">
+              </div>
+              <div class="catalog-hero-footer">
+                <div class="catalog-hero-caption">
+                  <span class="catalog-badge-pill">3D MOCKUP</span>
+                  <span class="catalog-hero-name" data-en="Camwear Food Pans — A4 4-Page Catalog Mockup" data-th="Camwear Food Pans — ม็อคอัพรูปเล่มแคตตาล็อกขนาด A4 แบบ 4 หน้า">Camwear Food Pans — A4 4-Page Catalog Mockup</span>
+                </div>
+                <span class="catalog-sheet-hint" data-en="Click to view mockup" data-th="คลิกเพื่อดูภาพม็อคอัพ">Click to view mockup</span>
+              </div>
+            </div>
+
             <div class="catalog-pages-grid">
-              <div class="catalog-page-card reveal reveal-scale vm-clickable-item" data-index="65" data-img-idx="0" role="button" tabindex="0" title="Click to view Camwear Page 1">
+              <div class="catalog-page-card reveal reveal-scale vm-clickable-item" data-index="65" data-img-idx="1" role="button" tabindex="0" title="Click to view Camwear Page 1">
+                <div class="catalog-sheet-tab">PAGE 01</div>
                 <div class="catalog-sheet-frame">
-                  <div class="catalog-sheet-tab">PAGE 01</div>
-                  <img src="assets/graphic designer/Camwear Catalog/Cambro 1.webp" alt="Camwear Catalog — Front Cover & Food Pans" loading="lazy" decoding="async">
+                  <img src="assets/graphic designer/Camwear Catalog/Camwear (1).webp" alt="Camwear Catalog — Front Cover & Food Pans" loading="lazy" decoding="async">
                 </div>
                 <div class="catalog-sheet-footer">
                   <span class="catalog-page-label" data-en="01. Cover & Product Benefits" data-th="01. หน้าปก & จุดเด่นสินค้า">01. Cover & Product Benefits</span>
                   <span class="catalog-page-tag">Cover</span>
                 </div>
               </div>
-              <div class="catalog-page-card reveal reveal-scale vm-clickable-item" data-index="65" data-img-idx="1" role="button" tabindex="0" title="Click to view Camwear Page 2">
+              <div class="catalog-page-card reveal reveal-scale vm-clickable-item" data-index="65" data-img-idx="2" role="button" tabindex="0" title="Click to view Camwear Page 2">
+                <div class="catalog-sheet-tab">PAGE 02</div>
                 <div class="catalog-sheet-frame">
-                  <div class="catalog-sheet-tab">PAGE 02</div>
-                  <img src="assets/graphic designer/Camwear Catalog/Cambro 2.webp" alt="Camwear & High Heat Food Pans — Features & Dimensions" loading="lazy" decoding="async">
+                  <img src="assets/graphic designer/Camwear Catalog/Camwear (2).webp" alt="Camwear, High Heat & Translucent Food Pans — Materials & Product Features" loading="lazy" decoding="async">
                 </div>
                 <div class="catalog-sheet-footer">
-                  <span class="catalog-page-label" data-en="02. Features & Dimensions" data-th="02. คุณสมบัติ & ขนาดสินค้า">02. Features & Dimensions</span>
+                  <span class="catalog-page-label" data-en="02. Materials & Product Features" data-th="02. วัสดุ & คุณสมบัติสินค้า">02. Materials & Product Features</span>
                   <span class="catalog-page-tag">Features</span>
                 </div>
               </div>
-              <div class="catalog-page-card reveal reveal-scale vm-clickable-item" data-index="65" data-img-idx="2" role="button" tabindex="0" title="Click to view Camwear Page 3">
+              <div class="catalog-page-card reveal reveal-scale vm-clickable-item" data-index="65" data-img-idx="3" role="button" tabindex="0" title="Click to view Camwear Page 3">
+                <div class="catalog-sheet-tab">PAGE 03</div>
                 <div class="catalog-sheet-frame">
-                  <div class="catalog-sheet-tab">PAGE 03</div>
-                  <img src="assets/graphic designer/Camwear Catalog/Cambro 3.webp" alt="Camwear Polycarbonate Food Pans — Product Models & Specifications" loading="lazy" decoding="async">
+                  <img src="assets/graphic designer/Camwear Catalog/Camwear (3).webp" alt="Camwear Food Pans — Sizes, Capacities & Color Options" loading="lazy" decoding="async">
                 </div>
                 <div class="catalog-sheet-footer">
-                  <span class="catalog-page-label" data-en="03. Polycarbonate Food Pans" data-th="03. ถาดอาหาร Polycarbonate">03. Polycarbonate Food Pans</span>
-                  <span class="catalog-page-tag">Models</span>
+                  <span class="catalog-page-label" data-en="03. Sizes & Specifications" data-th="03. ขนาด & รายละเอียดสินค้า">03. Sizes & Specifications</span>
+                  <span class="catalog-page-tag">Specs</span>
                 </div>
               </div>
-              <div class="catalog-page-card reveal reveal-scale vm-clickable-item" data-index="65" data-img-idx="3" role="button" tabindex="0" title="Click to view Camwear Page 4">
+              <div class="catalog-page-card reveal reveal-scale vm-clickable-item" data-index="65" data-img-idx="4" role="button" tabindex="0" title="Click to view Camwear Page 4">
+                <div class="catalog-sheet-tab">PAGE 04</div>
                 <div class="catalog-sheet-frame">
-                  <div class="catalog-sheet-tab">PAGE 04</div>
-                  <img src="assets/graphic designer/Camwear Catalog/Cambro 4.webp" alt="High Heat Food Pans — Product Models & Specifications" loading="lazy" decoding="async">
+                  <img src="assets/graphic designer/Camwear Catalog/Camwear (4).webp" alt="Camwear Food Pan Lids — Cover Types, Sizes & Compatibility" loading="lazy" decoding="async">
                 </div>
                 <div class="catalog-sheet-footer">
-                  <span class="catalog-page-label" data-en="04. High Heat Food Pans" data-th="04. ถาดอาหาร High Heat">04. High Heat Food Pans</span>
-                  <span class="catalog-page-tag">Models</span>
+                  <span class="catalog-page-label" data-en="04. Food Pan Lids & Accessories" data-th="04. ฝาปิดถาดอาหาร & อุปกรณ์เสริม">04. Food Pan Lids & Accessories</span>
+                  <span class="catalog-page-tag">Accessories</span>
                 </div>
               </div>
             </div>
@@ -5942,17 +5951,18 @@
         client: 'Sevenfive'
       },
       {
-        image: 'assets/graphic designer/Camwear Catalog/Cambro 1.webp',
+        image: 'assets/graphic designer/Camwear Catalog/Camwear FN-no-numbers.webp',
         images: [
-          'assets/graphic designer/Camwear Catalog/Cambro 1.webp',
-          'assets/graphic designer/Camwear Catalog/Cambro 2.webp',
-          'assets/graphic designer/Camwear Catalog/Cambro 3.webp',
-          'assets/graphic designer/Camwear Catalog/Cambro 4.webp'
+          'assets/graphic designer/Camwear Catalog/Camwear FN-no-numbers.webp',
+          'assets/graphic designer/Camwear Catalog/Camwear (1).webp',
+          'assets/graphic designer/Camwear Catalog/Camwear (2).webp',
+          'assets/graphic designer/Camwear Catalog/Camwear (3).webp',
+          'assets/graphic designer/Camwear Catalog/Camwear (4).webp'
         ],
         singleImagePreview: true,
         tag: 'CATALOG & EDITORIAL DESIGN',
         title: 'Camwear Catalog — Cambro Food Pans',
-        desc: 'แคตตาล็อกสินค้า Cambro Camwear จำนวน 4 หน้า นำเสนอถาดอาหาร Polycarbonate และ High Heat Food Pans พร้อมคุณสมบัติสินค้า ขนาด และรายละเอียดรุ่น จัดวางข้อมูลให้เปรียบเทียบและเลือกสินค้าได้สะดวก',
+        desc: 'แคตตาล็อกสินค้า Cambro Camwear จำนวน 4 หน้า พร้อมภาพม็อคอัพรูปเล่ม นำเสนอถาดอาหาร Polycarbonate, High Heat และ Translucent Food Pans พร้อมคุณสมบัติสินค้า ตารางขนาด ความจุ ตัวเลือกสี และฝาปิดถาดอาหาร จัดวางข้อมูลให้เปรียบเทียบและเลือกสินค้าได้สะดวก',
         client: 'Cambro / Sevenfive',
         role: 'Catalog & Editorial Design'
       }
