@@ -1994,6 +1994,74 @@
       }
     }
 
+    .vm-tablecraft-board {
+      grid-template-columns: 1.15fr 1fr;
+      margin-top: 32px;
+    }
+
+    .vm-tablecraft-board .vm-project-title {
+      margin-bottom: 12px;
+    }
+
+    .vm-project-subtitle {
+      font-size: clamp(18px, 1.8vw, 24px);
+      font-weight: 700;
+      line-height: 1.4;
+      color: #b92e1a;
+      margin-bottom: 20px;
+    }
+
+    .vm-tablecraft-board .vm-project-desc {
+      font-size: 1rem;
+    }
+
+    .vm-tablecraft-media {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #f3f4f6;
+    }
+
+    .vm-tablecraft-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.4s ease;
+    }
+
+    .vm-tablecraft-media:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    .vm-tablecraft-media:focus-visible .vm-zoom-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .vm-tablecraft-gallery {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(12px, 2vw, 24px);
+    }
+
+    @media (max-width: 900px) {
+      .vm-tablecraft-board {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .vm-tablecraft-gallery {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     /* ---------- CATALOG & EDITORIAL DESIGN SHOWCASE ---------- */
     .catalog-showcase-container {
       margin-top: 20px;
@@ -4129,6 +4197,47 @@
             </div>
           </div>
 
+          <div class="vm-showcase-board vm-tablecraft-board reveal reveal-scale" id="project-tablecraft">
+            <button type="button" class="vm-tablecraft-media vm-clickable-item" data-index="66" data-img-idx="0"
+              aria-label="View Tablecraft cutting boards promotional display">
+              <img src="assets/Visual Merchandising/Tablecraft/75 S (10).webp"
+                alt="Color-coded Tablecraft cutting boards stacked on pallets with price signs and 60% discount stickers"
+                width="2000" height="1500" loading="lazy" decoding="async">
+              <span class="vm-zoom-badge" aria-hidden="true">🔍 Zoom</span>
+            </button>
+            <div class="vm-cell-text">
+              <h4 class="vm-project-title">Tablecraft Cutting Boards</h4>
+              <p class="vm-project-subtitle" data-en="60% Off In-Store Display"
+                data-th="ดิสเพลย์โปรโมชั่นหน้าร้าน ลด 60%">60% Off In-Store Display</p>
+              <p class="vm-project-desc"
+                data-en="A pallet-based promotional display for Tablecraft cutting boards, set up in the showroom. Boards are stacked by color and size into a tiered arrangement that draws attention from across the floor. Each stack carries a price sign and a 60% discount sticker, so shoppers can compare sizes and prices at a glance and see the offer immediately."
+                data-th="ดิสเพลย์โปรโมชั่นเขียง Tablecraft บนฐานพาเลทภายในโชว์รูม จัดเรียงเขียงแยกตามสีและขนาดเป็นชั้นลดหลั่น เพื่อดึงดูดสายตาจากระยะไกล แต่ละกองมีป้ายราคาและสติ๊กเกอร์ลด 60% ช่วยให้ลูกค้าเปรียบเทียบขนาดและราคาได้อย่างรวดเร็ว พร้อมเห็นข้อเสนอโปรโมชั่นได้ทันที">A pallet-based promotional display for Tablecraft cutting boards, set up in the showroom. Boards are stacked by color and size into a tiered arrangement that draws attention from across the floor. Each stack carries a price sign and a 60% discount sticker, so shoppers can compare sizes and prices at a glance and see the offer immediately.</p>
+            </div>
+            <div class="vm-tablecraft-gallery">
+              <button type="button" class="vm-tablecraft-media vm-clickable-item" data-index="66" data-img-idx="1"
+                aria-label="View the full Tablecraft display in the showroom">
+                <img src="assets/Visual Merchandising/Tablecraft/75 S (11).webp"
+                  alt="Full view of the Tablecraft pallet display beside the showroom windows"
+                  width="1500" height="2000" loading="lazy" decoding="async">
+                <span class="vm-zoom-badge" aria-hidden="true">🔍 Zoom</span>
+              </button>
+              <button type="button" class="vm-tablecraft-media vm-clickable-item" data-index="66" data-img-idx="2"
+                aria-label="View Tablecraft cutting board sizes and promotional prices">
+                <img src="assets/Visual Merchandising/Tablecraft/75 S (13).webp"
+                  alt="Close-up of colored cutting board stacks with size-specific prices and 60% discount stickers"
+                  width="1500" height="2000" loading="lazy" decoding="async">
+                <span class="vm-zoom-badge" aria-hidden="true">🔍 Zoom</span>
+              </button>
+              <button type="button" class="vm-tablecraft-media vm-clickable-item" data-index="66" data-img-idx="3"
+                aria-label="View the product arrangement and signage at the end of the display">
+                <img src="assets/Visual Merchandising/Tablecraft/75 S (14).webp"
+                  alt="Detail of product stacks and promotional signage at the end of the pallet display"
+                  width="1500" height="2000" loading="lazy" decoding="async">
+                <span class="vm-zoom-badge" aria-hidden="true">🔍 Zoom</span>
+              </button>
+            </div>
+          </div>
+
           <!-- CATEGORY 03 BOTTOM GUIDE -->
           <div class="category-bottom-guide">
             <button type="button" class="cat-guide-btn to-top" data-action="top" data-en="↑ Back to categories" data-th="↑ ย้อนกลับไปดูหมวดหมู่อื่นๆ">↑ Back to categories</button>
@@ -5849,6 +5958,7 @@
           'assets/Print & Offline Media/75 S (15).webp',
           'assets/Print & Offline Media/75 S (16).webp'
         ],
+        singleImagePreview: true,
         tag: 'PRINT & OFFLINE MEDIA',
         title: 'Sevenfive — Brand Signage & Retail Media',
         desc: 'ป้ายอัตลักษณ์แบรนด์ Sevenfive สื่อโปรโมชั่นหน้าร้าน สแตนดี้ ป้ายราคา ป้ายคิวอาร์โค้ด และสติ๊กเกอร์บอกทาง พร้อมภาพการติดตั้งและการใช้งานจริง',
@@ -5860,6 +5970,7 @@
           'assets/Print & Offline Media/OR1 (2).webp',
           'assets/Print & Offline Media/OR1 (1).webp'
         ],
+        singleImagePreview: true,
         imageCaptions: ['Front / ด้านหน้า', 'Back / ด้านหลัง'],
         tag: 'PRINT & OFFLINE MEDIA',
         title: 'Polo Shirt — Apparel Graphics',
@@ -5965,6 +6076,21 @@
         desc: 'แคตตาล็อกสินค้า Cambro Camwear จำนวน 4 หน้า พร้อมภาพม็อคอัพรูปเล่ม นำเสนอถาดอาหาร Polycarbonate, High Heat และ Translucent Food Pans พร้อมคุณสมบัติสินค้า ตารางขนาด ความจุ ตัวเลือกสี และฝาปิดถาดอาหาร จัดวางข้อมูลให้เปรียบเทียบและเลือกสินค้าได้สะดวก',
         client: 'Cambro / Sevenfive',
         role: 'Catalog & Editorial Design'
+      },
+      {
+        image: 'assets/Visual Merchandising/Tablecraft/75 S (10).webp',
+        images: [
+          'assets/Visual Merchandising/Tablecraft/75 S (10).webp',
+          'assets/Visual Merchandising/Tablecraft/75 S (11).webp',
+          'assets/Visual Merchandising/Tablecraft/75 S (13).webp',
+          'assets/Visual Merchandising/Tablecraft/75 S (14).webp'
+        ],
+        fullSize: true,
+        tag: 'VISUAL MERCHANDISING',
+        title: 'Tablecraft Cutting Boards — 60% Off In-Store Display',
+        desc: 'A pallet-based promotional display for Tablecraft cutting boards, set up in the showroom. Boards are stacked by color and size into a tiered arrangement that draws attention from across the floor. Each stack carries a price sign and a 60% discount sticker, so shoppers can compare sizes and prices at a glance and see the offer immediately.',
+        client: 'Tablecraft',
+        role: 'Visual Merchandising'
       }
     ];
 
