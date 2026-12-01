@@ -3435,6 +3435,78 @@
       display: block;
     }
 
+    .modal.is-video .modal-overlay,
+    .modal.is-video .modal-container {
+      backdrop-filter: none;
+    }
+
+    .modal.is-video .modal-single-stage {
+      min-height: 0;
+      max-height: 90dvh;
+      padding: 64px 16px 16px;
+    }
+
+    .video-player {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .video-player video {
+      display: block;
+      max-width: 100%;
+      max-height: min(72vh, calc(90dvh - 140px));
+      border-radius: 12px;
+      background: #050506;
+      object-fit: contain;
+    }
+
+    .video-player-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      width: 100%;
+      color: #f5f4f0;
+      font-size: 0.875rem;
+    }
+
+    .video-quality-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .video-quality-select {
+      appearance: none;
+      padding: 8px 32px 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      background: #18181b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%23f5f4f0' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;
+      color: #f5f4f0;
+      font: inherit;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .video-quality-select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .video-playback-status {
+      color: #b9b9bf;
+      text-align: center;
+    }
+
+    body:has(.modal.is-open.is-video) .mesh-blob {
+      animation-play-state: paused;
+    }
+
     /* Video type sits beside the title beneath the preview. */
     .project-card-footer .video-badge-icon {
       flex-shrink: 0;
@@ -5213,35 +5285,56 @@
       });
     }, 50);
 
-    // Lazy load video sources when entering viewport to save initial bandwidth
-    const lazyVideos = document.querySelectorAll('.portrait video[data-src]');
-    if ('IntersectionObserver' in window) {
-      const videoObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const video = entry.target;
-            if (video.dataset.src && !video.src) {
-              video.src = video.dataset.src;
-            }
-            observer.unobserve(video);
-          }
-        });
-      }, { rootMargin: '350px 0px' });
+    // Keep posters until hover; previews never download the full original video.
+    function getVideoVariant(src, quality) {
+      if (quality === 'original') return src;
+      const slash = src.lastIndexOf('/');
+      return `${src.slice(0, slash)}/optimized/${quality}/${src.slice(slash + 1)}`;
+    }
 
-      lazyVideos.forEach(v => videoObserver.observe(v));
-    } else {
-      lazyVideos.forEach(v => {
-        if (v.dataset.src) v.src = v.dataset.src;
+    const lazyVideos = document.querySelectorAll('.portrait video[data-src]');
+    function stopVideoPreviews() {
+      lazyVideos.forEach(video => {
+        video.pause();
+        if (video.hasAttribute('src')) {
+          video.removeAttribute('src');
+          video.load();
+        }
       });
     }
 
-    // Smart Hover-to-Play for Motion Graphics video previews
+    if ('IntersectionObserver' in window) {
+      const videoObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) {
+            entry.target.pause();
+            if (entry.target.hasAttribute('src')) {
+              entry.target.removeAttribute('src');
+              entry.target.load();
+            }
+          }
+        });
+      });
+      lazyVideos.forEach(v => videoObserver.observe(v));
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopVideoPreviews();
+        document.querySelectorAll('#projectModal video').forEach(video => video.pause());
+      }
+    });
+
+    // Only one lightweight preview plays at a time.
     document.querySelectorAll('.portrait video').forEach(video => {
       const parent = video.closest('.portrait');
       if (parent) {
         parent.addEventListener('mouseenter', () => {
-          if (!video.src && video.dataset.src) {
-            video.src = video.dataset.src;
+          if (document.querySelector('#projectModal.is-open') || document.hidden ||
+            navigator.connection?.saveData || !window.matchMedia('(hover: hover)').matches) return;
+          lazyVideos.forEach(other => { if (other !== video) other.pause(); });
+          if (!video.hasAttribute('src') && video.dataset.src) {
+            video.src = getVideoVariant(video.dataset.src, 'preview');
           }
           video.play().catch(() => { });
         });
@@ -6105,6 +6198,108 @@
     let modalTrigger = null;
     let previousBodyOverflow = '';
     const modalBackgroundState = new Map();
+    const videoPlayerCleanups = [];
+
+    function clearModalVideos() {
+      videoPlayerCleanups.splice(0).forEach(cleanup => cleanup());
+    }
+
+    function mountVideoPlayer(video, originalSrc, autoplay = true) {
+      const isThai = document.documentElement.lang === 'th';
+      const player = video.closest('.video-player');
+      const toolbar = document.createElement('div');
+      toolbar.className = 'video-player-toolbar';
+      toolbar.innerHTML = `
+        <label class="video-quality-label">
+          <span>${isThai ? 'ความคมชัด' : 'Quality'}</span>
+          <select class="video-quality-select">
+            <option value="480p">480p · ${isThai ? 'ลื่นขึ้น' : 'Data saver'}</option>
+            <option value="720p">720p · HD</option>
+            <option value="original">${isThai ? 'ต้นฉบับ' : 'Original'}</option>
+          </select>
+        </label>
+        <span class="video-playback-status" role="status" aria-live="polite"></span>`;
+      player.appendChild(toolbar);
+      const select = toolbar.querySelector('select');
+      const status = toolbar.querySelector('[role="status"]');
+      const events = new AbortController();
+      let sourceEvents;
+      let pendingState;
+      let playbackWanted = autoplay;
+      let disposed = false;
+      let savedQuality;
+      try { savedQuality = localStorage.getItem('video-quality'); } catch { }
+      const connection = navigator.connection;
+      const useSmallVideo = window.innerWidth <= 768 || connection?.saveData ||
+        /(^|-)2g$/.test(connection?.effectiveType || '') || (connection?.downlink > 0 && connection.downlink < 2);
+      const initialQuality = ['480p', '720p', 'original'].includes(savedQuality) ? savedQuality :
+        useSmallVideo ? '480p' : '720p';
+      const failedQualities = new Set();
+
+      function changeQuality(quality, initial = false, recovering = false) {
+        const state = {
+          time: pendingState?.time ?? (initial ? 0 : video.currentTime),
+          playing: !document.hidden && (initial ? autoplay : recovering ? playbackWanted : !video.paused),
+          rate: pendingState?.rate ?? video.playbackRate
+        };
+        playbackWanted = state.playing;
+        sourceEvents?.abort();
+        sourceEvents = new AbortController();
+        pendingState = state;
+        select.value = quality;
+        status.textContent = isThai ? 'กำลังโหลดวิดีโอ…' : 'Loading video…';
+        video.addEventListener('loadedmetadata', () => {
+          if (disposed) return;
+          if (state.time > 0 && Number.isFinite(video.duration)) {
+            video.currentTime = Math.min(state.time, Math.max(0, video.duration - 0.1));
+          }
+          video.playbackRate = state.rate;
+          pendingState = null;
+        }, { once: true, signal: sourceEvents.signal });
+        video.src = getVideoVariant(originalSrc, quality);
+        video.load();
+        // Start within the click gesture so mobile browsers can allow sound.
+        if (state.playing) video.play().catch(() => { });
+      }
+
+      select.addEventListener('change', () => {
+        try { localStorage.setItem('video-quality', select.value); } catch { }
+        changeQuality(select.value);
+      }, { signal: events.signal });
+      video.addEventListener('waiting', () => {
+        status.textContent = isThai ? 'กำลังโหลด… เลือก 480p หากเล่นสะดุด' : 'Buffering… Try 480p for smoother playback';
+      }, { signal: events.signal });
+      ['canplay', 'playing', 'pause'].forEach(event => {
+        video.addEventListener(event, () => {
+          // A failed source can pause the element; preserve intent for fallback.
+          if (event === 'pause' && video.paused && !video.error) playbackWanted = false;
+          if (!video.error) status.textContent = '';
+        }, { signal: events.signal });
+      });
+      video.addEventListener('play', () => {
+        if (!video.paused) playbackWanted = true;
+        projectModal.querySelectorAll('video').forEach(other => {
+          if (other !== video) other.pause();
+        });
+      }, { signal: events.signal });
+      video.addEventListener('error', () => {
+        if (disposed) return;
+        failedQualities.add(select.value);
+        const fallback = ['480p', 'original'].find(quality => !failedQualities.has(quality));
+        if (fallback) changeQuality(fallback, false, true);
+        else status.textContent = isThai ? 'โหลดวิดีโอไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วเปิดใหม่' : 'Unable to load video. Check your connection and reopen it.';
+      }, { signal: events.signal });
+
+      videoPlayerCleanups.push(() => {
+        disposed = true;
+        events.abort();
+        sourceEvents?.abort();
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      });
+      changeQuality(initialQuality, true);
+    }
 
     function resizeSingleImageFrame() {
       if (!projectModal.classList.contains('is-single-image')) return;
@@ -6152,6 +6347,8 @@
         image: project.images?.[imageIndex ?? 0] || project.image,
         images: undefined
       } : project;
+      stopVideoPreviews();
+      clearModalVideos();
       if (!projectModal.classList.contains('is-open')) {
         modalTrigger = document.activeElement;
         previousBodyOverflow = document.body.style.overflow;
@@ -6170,6 +6367,7 @@
       projectModal.classList.toggle('is-single-image', isSingleImage);
       projectModal.classList.toggle('is-captioned-gallery', useCaptionedLayout);
       projectModal.classList.toggle('is-print-media', data.tag === 'PRINT & OFFLINE MEDIA');
+      projectModal.classList.toggle('is-video', Boolean(data.videoSrc || data.videos?.length));
       projectModal.style.removeProperty('--single-image-frame-width');
 
       if (data.images && data.images.length > 1) {
@@ -6198,22 +6396,24 @@
       } else if (data.videoSrc) {
         modalMedia.innerHTML = `
           <div class="modal-single-stage">
-            <div class="modal-single-item">
-              <video src="${data.videoSrc}" poster="${data.poster || ''}" controls loop playsinline autoplay style="max-width: 100%; max-height: 78vh; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.75); object-fit: contain;"></video>
+            <div class="video-player">
+              <video poster="${data.poster || ''}" controls loop playsinline preload="auto"></video>
             </div>
           </div>
         `;
+        mountVideoPlayer(modalMedia.querySelector('video'), data.videoSrc);
       } else if (data.videos && data.videos.length > 0) {
         modalMedia.innerHTML = `
           <div class="modal-video-list">
             ${data.videos.map((vid, i) => `
               <div class="modal-video-item">
-                <video src="${vid.src}" controls loop muted playsinline autoplay></video>
+                <div class="video-player"><video controls loop muted playsinline preload="none"></video></div>
                 <div class="modal-video-item-title">🎥 Screen 0${i + 1}: ${vid.title}</div>
               </div>
             `).join('')}
           </div>
         `;
+        modalMedia.querySelectorAll('video').forEach((video, i) => mountVideoPlayer(video, data.videos[i].src, false));
       } else {
         const singleImgSrc = (data.images && data.images.length === 1) ? data.images[0] : data.image;
         modalMedia.innerHTML = `
@@ -6270,13 +6470,7 @@
       projectModal.inert = true;
       projectModal.setAttribute('aria-hidden', 'true');
 
-      // Stop and clear video playback
-      const videos = projectModal.querySelectorAll('video');
-      videos.forEach(v => {
-        v.pause();
-        v.src = '';
-        v.load();
-      });
+      clearModalVideos();
 
       // Clear media after transition to avoid flash on reopen
       setTimeout(() => {
