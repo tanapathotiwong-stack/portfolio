@@ -128,15 +128,16 @@ const server = http.createServer((req, res) => {
     await evaluate('openModal(37)');
     await until(`${v}.readyState>=3`, 'next video');
     assert.equal(await evaluate(`${q}.value`), '720p', 'quality preference remembered');
-    for (let index=33; index<=41; index++) {
+    const videoIndices = await evaluate('projectData.flatMap((project, index) => project.videoSrc ? [index] : [])');
+    for (const index of videoIndices) {
       await evaluate(`openModal(${index})`);
       await until(`${v}.readyState>=3 && ${v}.videoWidth>0`, `video ${index} decodes`);
     }
-    console.log('PASS: all 9 videos decode; no eager video requests; lightweight hover preview; quality choices; timeline/rate/volume/pause preserved; rapid switching; preference persisted; close cancels source.');
+    console.log(`PASS: all ${videoIndices.length} videos decode; no eager video requests; lightweight hover preview; quality choices; timeline/rate/volume/pause preserved; rapid switching; preference persisted; close cancels source.`);
     for (const width of [1440,768,390,320,667]) {
       await evaluate('closeModal(); localStorage.removeItem("video-quality")');
       await send('Emulation.setDeviceMetricsOverride',{width,height:width===667?375:width<=390?844:1000,deviceScaleFactor:1,mobile:width<=667});
-      await evaluate('openModal(41)'); await until(`${v}.readyState>=3`, 'responsive playback');
+      await evaluate(`openModal(${videoIndices.at(-1)})`); await until(`${v}.readyState>=3`, 'responsive playback');
       assert.equal(await evaluate(`${q}.value`),width<=768?'480p':'720p');
       const geometry=await evaluate(`(()=>{const p=document.querySelector('.video-player').getBoundingClientRect(),s=${q}.getBoundingClientRect(),m=document.querySelector('.modal-container').getBoundingClientRect();return {ok:s.left>=0&&s.right<=innerWidth&&s.bottom<=innerHeight&&m.bottom<=innerHeight&&p.left>=0, width:innerWidth,player:p.toJSON(),select:s.toJSON(),modal:m.toJSON()}})()`);
       assert(geometry.ok,JSON.stringify(geometry));
@@ -187,7 +188,7 @@ const server = http.createServer((req, res) => {
     await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
     console.log('PASS: pause during buffering, change quality while paused and buffering, and background during buffering stay paused.');
     await evaluate('closeModal()');
-    for (let index=33; index<=41; index++) {
+    for (const index of videoIndices) {
       await evaluate(`openModal(${index})`);
       for (const quality of ['480p','720p','original']) {
         await change(quality);
@@ -197,7 +198,7 @@ const server = http.createServer((req, res) => {
         await until(`${v}.currentTime>=0.49 && !${v}.seeking`, `seeking ${index}/${quality}`);
       }
     }
-    console.log('PASS: all 27 video/quality combinations decode and seek.');
+    console.log(`PASS: all ${videoIndices.length * 3} video/quality combinations decode and seek.`);
     await evaluate('closeModal(); localStorage.removeItem("video-quality"); navigator.connection.saveData=true');
     await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
     await evaluate('openModal(33)');
